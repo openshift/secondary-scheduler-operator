@@ -54,6 +54,10 @@ sync-rbac:
 update-codegen: generate-clients
 .PHONY: update-codegen
 
+update-openapi:
+	hack/update-openapi.sh
+.PHONY: update-openapi
+
 generate: update-codegen-crds update-codegen
 .PHONY: generate
 
