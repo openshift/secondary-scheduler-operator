@@ -14,7 +14,7 @@ import (
 	oteginkgo "github.com/openshift-eng/openshift-tests-extension/pkg/ginkgo"
 	"github.com/openshift/secondary-scheduler-operator/pkg/version"
 
-	_ "github.com/openshift/secondary-scheduler-operator/test/e2e"
+	e2e "github.com/openshift/secondary-scheduler-operator/test/e2e"
 )
 
 func main() {
@@ -71,6 +71,20 @@ func prepareOperatorTestsRegistry() (*oteextension.Registry, error) {
 		Parallelism: 1,
 		Qualifiers: []string{
 			`name.contains("[Operator]") && name.contains("[Serial]")`,
+		},
+	})
+
+	// Register the agnhost test image used by the NetworkPolicy connectivity
+	// checks.
+	extension.RegisterImage(oteextension.Image{
+		Index:    2,
+		Registry: "registry.k8s.io",
+		Name:     "e2e-test-images/agnhost",
+		Version:  "2.66.1",
+		Mapped: &oteextension.Image{
+			Registry: e2e.AgnhostImageRegistry,
+			Name:     e2e.AgnhostImageName,
+			Version:  e2e.AgnhostImageVersion,
 		},
 	})
 
