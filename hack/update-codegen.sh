@@ -17,6 +17,11 @@ set -o nounset
 set -o pipefail
 
 SCRIPT_ROOT=$(unset CDPATH && cd $(dirname "${BASH_SOURCE[0]}")/.. && pwd)
+cd "${SCRIPT_ROOT}"
+
+# Regenerate the OpenAPI schema first so applyconfiguration-gen always
+# consumes a schema in sync with the API types.
+"${SCRIPT_ROOT}/hack/update-openapi.sh"
 
 source "${SCRIPT_ROOT}/vendor/k8s.io/code-generator/kube_codegen.sh"
 
@@ -24,18 +29,16 @@ kube::codegen::gen_helpers \
     --boilerplate "${SCRIPT_ROOT}/hack/boilerplate.go.txt" \
     "${SCRIPT_ROOT}/pkg/apis"
 
-# NOTE(jchaloup): --applyconfig-openapi-schema needs to point to a valid openapi.json file
-# Steps to generate it:
-# 1. copy paste pkg/apis/secondaryscheduler/v1/types.go under github.com/openshift/api/ under operator/v1 directory (and update the file to remove the cyclic dependency)
-# 2. "make update-openapi" under github.com/openshift/api/ repository
-# 3. point --applyconfig-openapi-schema to the regenerated openapi/openapi.json (or copy the file into this repository)
-# 4. "make generate-clients" under this repository
+# NOTE: openapi.json is the OpenAPI (Swagger 2.0) schema consumed by
+# applyconfiguration-gen via --applyconfig-openapi-schema. It is regenerated
+# automatically by hack/update-openapi.sh (also available as
+# `make update-openapi`) whenever this script runs.
 
 kube::codegen::gen_client \
     --output-dir "${SCRIPT_ROOT}/pkg/generated" \
     --output-pkg "github.com/openshift/secondary-scheduler-operator/pkg/generated" \
     --applyconfig-externals "github.com/openshift/api/operator/v1.OperatorSpec:github.com/openshift/client-go/operator/applyconfigurations/operator/v1,github.com/openshift/api/operator/v1.OperatorStatus:github.com/openshift/client-go/operator/applyconfigurations/operator/v1,github.com/openshift/api/operator/v1.OperatorCondition:github.com/openshift/client-go/operator/applyconfigurations/operator/v1,github.com/openshift/api/operator/v1.GenerationStatus:github.com/openshift/client-go/operator/applyconfigurations/operator/v1" \
-    --applyconfig-openapi-schema openapi.json \
+    --applyconfig-openapi-schema "${SCRIPT_ROOT}/openapi.json" \
     --boilerplate "${SCRIPT_ROOT}/hack/boilerplate.go.txt" \
     --with-applyconfig \
     --with-watch \
