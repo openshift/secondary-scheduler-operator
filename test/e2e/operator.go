@@ -37,7 +37,11 @@ import (
 
 const (
 	// NetworkPolicy test constants
-	agnhostImage         = "registry.k8s.io/e2e-test-images/agnhost:2.66.1"
+	AgnhostImageRegistry = "quay.io"
+	AgnhostImageName     = "openshift/community-e2e-images"
+	AgnhostImageVersion  = "e2e-2-registry-k8s-io-e2e-test-images-agnhost-2-66-1-8pEi_JtcQ76yB5-r"
+
+	agnhostImage         = AgnhostImageRegistry + "/" + AgnhostImageName + ":" + AgnhostImageVersion
 	metricsPort          = "10259"
 	connectionTimeout    = "5s"
 	monitoringNamespace  = "openshift-monitoring"
