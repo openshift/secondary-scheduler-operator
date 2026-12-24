@@ -28,6 +28,9 @@ entries:
   - name: secondaryscheduleroperator.v1.1.6
     replaces: secondaryscheduleroperator.v1.0.0
     skipRange: '>=1.0.0 <1.1.6'
+  - name: secondaryscheduleroperator.v1.1.7
+    replaces: secondaryscheduleroperator.v1.0.0
+    skipRange: '>=1.0.0 <1.1.7'
     skips:
     - secondaryscheduleroperator.v1.1.0
     - secondaryscheduleroperator.v1.1.1
@@ -35,6 +38,7 @@ entries:
     - secondaryscheduleroperator.v1.1.3
     - secondaryscheduleroperator.v1.1.4
     - secondaryscheduleroperator.v1.1.5
+    - secondaryscheduleroperator.v1.1.6
   name: stable
   package: openshift-secondary-scheduler-operator
   schema: olm.channel
@@ -58,5 +62,8 @@ entries:
   schema: olm.bundle
 # secondaryscheduleroperator.v1.1.6
 - image: registry.redhat.io/openshift-secondary-scheduler-operator/secondary-scheduler-operator-bundle@sha256:747e912224db75cee76007d8da42b2e1021dabdf9ac7a501bad57831797c31c0
+  schema: olm.bundle
+# secondaryscheduleroperator.v1.1.7
+- image: registry.redhat.io/openshift-secondary-scheduler-operator/secondary-scheduler-operator-bundle@sha256:8ae5ee911714d7f8ed6ffa1a68fcdccece491916048583fbcbe89edb79af81d9
   schema: olm.bundle
 schema: olm.template.basic

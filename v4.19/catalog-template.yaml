@@ -19,6 +19,9 @@ entries:
   - name: secondaryscheduleroperator.v1.3.3
     replaces: secondaryscheduleroperator.v1.2.0
     skipRange: '>=1.2.0 <1.3.3'
+  - name: secondaryscheduleroperator.v1.3.4
+    replaces: secondaryscheduleroperator.v1.2.0
+    skipRange: '>=1.2.0 <1.3.4'
   - name: secondaryscheduleroperator.v1.4.0
     skipRange: '>=1.3.0 <1.4.0'
     replaces: secondaryscheduleroperator.v1.3.0
@@ -31,6 +34,9 @@ entries:
   - name: secondaryscheduleroperator.v1.4.3
     replaces: secondaryscheduleroperator.v1.3.0
     skipRange: '>=1.3.0 <1.4.3'
+  - name: secondaryscheduleroperator.v1.4.4
+    replaces: secondaryscheduleroperator.v1.3.0
+    skipRange: '>=1.3.0 <1.4.4'
     skips:
     - secondaryscheduleroperator.v1.3.0
     - secondaryscheduleroperator.v1.3.1
@@ -42,6 +48,7 @@ entries:
     - secondaryscheduleroperator.v1.4.0
     - secondaryscheduleroperator.v1.4.1
     - secondaryscheduleroperator.v1.4.2
+    - secondaryscheduleroperator.v1.4.3
   name: stable
   package: openshift-secondary-scheduler-operator
   schema: olm.channel
@@ -57,6 +64,9 @@ entries:
 # secondaryscheduleroperator.v1.3.3
 - image: registry.redhat.io/openshift-secondary-scheduler-operator/secondary-scheduler-operator-bundle@sha256:284c781ee89e041965823776d8edfde78f589b4fe7be5a4b69c5f5949bda1c49
   schema: olm.bundle
+# secondaryscheduleroperator.v1.3.4
+- image: registry.redhat.io/openshift-secondary-scheduler-operator/secondary-scheduler-operator-bundle@sha256:59ffb41c152b5ca515b1e47c489af2c60c0419cee264dcce5767012b59b0ce7b
+  schema: olm.bundle
 # secondaryscheduleroperator.v1.4.0
 - image: registry.redhat.io/openshift-secondary-scheduler-operator/secondary-scheduler-operator-bundle@sha256:c1dca4cb4d901a4ae7798e592fad162ada2c7ab99e8062d712e5415fc2fd5d00
   schema: olm.bundle
@@ -68,5 +78,8 @@ entries:
   schema: olm.bundle
 # secondaryscheduleroperator.v1.4.3
 - image: registry.redhat.io/openshift-secondary-scheduler-operator/secondary-scheduler-operator-bundle@sha256:1a58018b787b61adeef7b97d544226c87af86176a431cfbc1a137e2d4c04ae20
+  schema: olm.bundle
+# secondaryscheduleroperator.v1.4.4
+- image: registry.redhat.io/openshift-secondary-scheduler-operator/secondary-scheduler-operator-bundle@sha256:a2e4e92c06c86c3296f9c0ea0febd2ac4e1d85b6cbfc41e317ffb0d65c469455
   schema: olm.bundle
 schema: olm.template.basic
